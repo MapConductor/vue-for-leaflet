@@ -324,6 +324,9 @@ export const LeafletMapView = defineComponent({
         const zoomControl = container.value?.querySelector<HTMLElement>('.leaflet-top.leaflet-left');
         if (zoomControl && outerContainer.value) outerContainer.value.appendChild(zoomControl);
         mapViewStateInternal(state).setController(ctrl);
+        // A design change redraws what the camera overlays read from the design
+        // (its attribution), as a camera change does.
+        mapViewStateInternal(state).setMapDesignTypeChangeListener(() => { cameraTick.value++; });
         mapViewStateInternal(state).setCameraPositionChangeListener((camera) => {
           visualTilt.value = camera.tilt;
           visualBearing.value = camera.bearing;
@@ -414,6 +417,7 @@ export const LeafletMapView = defineComponent({
       destroyed = true;
       const zoomControl = outerContainer.value?.querySelector<HTMLElement>('.leaflet-control-zoom');
       zoomControl?.remove();
+      mapViewStateInternal(state).setMapDesignTypeChangeListener(null);
       mapViewStateInternal(state).setCameraPositionChangeListener(null);
       mapViewStateInternal(state).setController(null);
       controller.value = null;
