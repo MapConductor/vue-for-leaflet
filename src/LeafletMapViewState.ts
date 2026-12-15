@@ -1,3 +1,4 @@
+import { useObservedMapViewState } from '@mapconductor/js-sdk-vue/internal';
 import {
   LeafletMapViewState,
   type LeafletMapViewStateInterface,
@@ -9,10 +10,10 @@ import {
  * react-for-leaflet's `useLeafletMapViewState`: call it once in `setup()`.
  *
  * The state is a plain object on purpose. Keep it out of `ref()` /
- * `reactive()` (a deep proxy would wrap the map controller it holds); to
- * follow the camera, use `@camera-move-end` or read `state.cameraPosition`
- * in a handler.
+ * `reactive()` (a deep proxy would wrap the map controller it holds).
+ * `state.cameraPosition`, `state.mapDesignType` and `state.uiSettings` are
+ * reactive reads all the same: a template that reads one follows the map.
  */
 export function useLeafletMapViewState(params: LeafletMapViewStateParams = {}): LeafletMapViewStateInterface {
-  return new LeafletMapViewState(params);
+  return useObservedMapViewState(new LeafletMapViewState(params));
 }
