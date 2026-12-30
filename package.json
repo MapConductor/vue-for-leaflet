@@ -41,7 +41,7 @@
     "@mapconductor/js-for-leaflet": "^0.6.0"
   },
   "devDependencies": {
-    "@types/leaflet": "^1.9.22",
+    "@types/leaflet": "^1.9.23",
     "leaflet": "^1.9.4",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",
