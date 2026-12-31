@@ -34,6 +34,7 @@ import {
   usePolylineTilingOptions,
   useCircleTilingOptions,
   useMarkerRenderingSupport,
+  stackInfoBubbles,
 } from '@mapconductor/js-sdk-vue/internal';
 import {
   MarkerTilingOptions,
@@ -445,7 +446,7 @@ export const LeafletMapView = defineComponent({
               ? h(
                   'div',
                   { style: { position: 'absolute', inset: 0, zIndex: 750, pointerEvents: 'none', overflow: 'hidden' } },
-                  bubbleEntries.value.map((entry) => {
+                  stackInfoBubbles(bubbleEntries.value, state.cameraPosition).map((entry) => {
                     const icon = entry.icon;
                     return h(
                       InfoBubbleOverlay,
